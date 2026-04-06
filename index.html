@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tezos Average Price Calculator</title>
+  <meta name="description" content="Calculate the average historical price of Tezos (XTZ) over a custom date range.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="container">
+    <div class="glass-panel">
+      <header class="header">
+        <div class="logo">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM17.17 10.37L13.88 15.65C13.43 16.37 12.33 16.3 11.96 15.53L10.5 12.5L8.68 15.22C8.36 15.7 7.6 15.65 7.35 15.11L6.11 12.44C5.69 11.53 6.35 10.5 7.35 10.5H16.65C17.65 10.5 18.33 11.53 17.9 12.44L17.17 10.37Z" fill="currentColor"/>
+          </svg>
+          <h1>Tezos Avg Price Calculator</h1>
+        </div>
+        <p class="subtitle">Calculate historical average XTZ prices (up to 365 days ago).</p>
+      </header>
+
+      <form id="calculator-form" class="form-grid">
+        <div class="input-group">
+          <label for="date-from">Start Date</label>
+          <input type="date" id="date-from" name="dateFrom" required>
+        </div>
+        
+        <div class="input-group">
+          <label for="date-to">End Date</label>
+          <input type="date" id="date-to" name="dateTo" required>
+        </div>
+
+        <div class="input-group currency-toggle">
+          <label>Currency</label>
+          <div class="toggle-container">
+            <input type="radio" id="currency-usd" name="currency" value="usd" checked>
+            <label for="currency-usd">USD</label>
+            <input type="radio" id="currency-eur" name="currency" value="eur">
+            <label for="currency-eur">EUR</label>
+            <div class="toggle-slider"></div>
+          </div>
+        </div>
+
+        <button type="submit" id="calculate-btn" class="btn-primary">
+          <span class="btn-text">Calculate Average</span>
+          <span class="spinner hidden"></span>
+        </button>
+      </form>
+
+      <div id="error-message" class="alert hidden">
+        <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+        <span class="text"></span>
+      </div>
+
+      <div id="result-card" class="result-card hidden">
+        <div class="result-label">Average Time-Period Price</div>
+        <div class="result-value" id="result-price">$0.00</div>
+        <div class="result-meta" id="result-meta">Based on 0 price points</div>
+      </div>
+      
+    </div>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
